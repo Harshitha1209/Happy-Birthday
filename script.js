@@ -6,6 +6,31 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
+const loginBtn = document.getElementById("loginBtn");
+
+loginBtn.addEventListener("click", async function () {
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+  const errorMessage = document.getElementById("loginError");
+
+  errorMessage.textContent = "";
+
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+  if (error) {
+    errorMessage.textContent =
+      "Wrong email or password. Try again ❤️";
+    return;
+  }
+
+  document.getElementById("loginScreen").style.display = "none";
+
+});
 
 const startBtn = document.getElementById("startBtn");
 const hero = document.getElementById("hero");
