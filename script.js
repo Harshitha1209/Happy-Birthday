@@ -1,3 +1,12 @@
+const SUPABASE_URL = "https://widkdyzwobvpygxscexh.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_T2D-Tp3MQey65o4PJrS2Gw_Ha6-4htr";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
 const startBtn = document.getElementById("startBtn");
 const hero = document.getElementById("hero");
 const story = document.getElementById("story");
