@@ -1431,3 +1431,186 @@ main { position: relative; z-index: 1; }
     font-size: 26px;
   }
 }
+
+
+
+
+
+/* ===== Romantic Password Login Screen ===== */
+
+.password-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      rgba(255, 225, 239, 0.85),
+      rgba(255, 190, 220, 0.92)
+    ),
+    url("assets/cover.jpg") center/cover no-repeat;
+}
+
+/* Login Card */
+
+.password-card {
+  width: 100%;
+  max-width: 440px;
+
+  padding: 40px 28px;
+  box-sizing: border-box;
+
+  border-radius: 25px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  box-shadow:
+    0 15px 50px rgba(180, 60, 110, 0.2);
+
+  animation: loginFade 1s ease;
+}
+
+/* Heading */
+
+.password-card h1 {
+  color: #b83269;
+  font-size: 30px;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.password-card p {
+  color: #86536a;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Login Inputs */
+
+.password-card input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 15px;
+  margin-top: 15px;
+
+  border: 1px solid #f0b4cd;
+  border-radius: 12px;
+
+  outline: none;
+  background: #fffafd;
+
+  font-size: 16px;
+  text-align: center;
+
+  transition: 0.3s;
+}
+
+.password-card input:focus {
+  border-color: #d84d86;
+
+  box-shadow:
+    0 0 10px rgba(216, 77, 134, 0.15);
+}
+
+/* Login Button */
+
+.password-card button {
+  width: 100%;
+
+  padding: 15px;
+  margin-top: 22px;
+
+  border: none;
+  border-radius: 30px;
+
+  background:
+    linear-gradient(135deg, #e65b96, #bd3471);
+
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(189, 52, 113, 0.2);
+
+  transition: 0.3s;
+}
+
+.password-card button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 25px rgba(189, 52, 113, 0.3);
+}
+
+/* Error Message */
+
+#loginError {
+  color: #d6336c;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+/* Romantic Background Hearts */
+
+.password-screen::before {
+  content: "♡  ♥  ♡  ♥  ♡";
+
+  position: absolute;
+  top: 8%;
+  left: 0;
+  right: 0;
+
+  text-align: center;
+
+  color: rgba(220, 70, 130, 0.3);
+  font-size: 28px;
+
+  pointer-events: none;
+}
+
+/* Fade Animation */
+
+@keyframes loginFade {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+  .password-card {
+    padding: 30px 22px;
+    border-radius: 22px;
+  }
+
+  .password-card h1 {
+    font-size: 25px;
+  }
+
+  .password-card p {
+    font-size: 14px;
+  }
+
+  .password-card input {
+    font-size: 16px;
+  }
+}
