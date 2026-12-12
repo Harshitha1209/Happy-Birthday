@@ -6,6 +6,20 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
+
+async function loadPhoto() {
+  const { data, error } = await supabaseClient.storage
+    .from("birthday-private")
+    .createSignedUrl("1.jpeg", 3600);
+
+  if (error) {
+    console.error("Photo loading failed:", error.message);
+    return;
+  }
+
+  document.getElementById("myPhoto").src = data.signedUrl;
+}
+
 const loginBtn = document.getElementById("loginBtn");
 
 loginBtn.addEventListener("click", async function () {
@@ -22,15 +36,21 @@ loginBtn.addEventListener("click", async function () {
       password: password
     });
 
+ 
   if (error) {
     errorMessage.textContent =
       "Wrong email or password. Try again ❤️";
     return;
   }
 
+ 
   document.getElementById("loginScreen").style.display = "none";
 
+  
+  await loadPhoto();
+
 });
+
 
 const startBtn = document.getElementById("startBtn");
 const hero = document.getElementById("hero");
@@ -42,7 +62,7 @@ startBtn.addEventListener("click", async () => {
   story.classList.remove("hidden");
   musicBtn.classList.remove("hidden");
   story.scrollIntoView({ behavior: "smooth" });
-  // Browsers allow music after a user click. Add music.mp3 to the project folder.
+  
   try {
     await bgMusic.play();
     musicBtn.textContent = "🎵 Pause Music";
