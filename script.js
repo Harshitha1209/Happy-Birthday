@@ -1,4 +1,4 @@
-const SUPABASE_URL = "https://widkdyzwobvpygxscexh.supabase.co";
+const SUPABASE_URL = "https://wfdkdyzwobvpygxscexh.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_T2D-Tp3MQey65o4PJrS2Gw_Ha6-4htr";
 
@@ -6,50 +6,107 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
-
-async function loadPhoto() {
-  const { data, error } = await supabaseClient.storage
-    .from("birthday-private")
-    .createSignedUrl("1.jpeg", 3600);
-
-  if (error) {
-    console.error("Photo loading failed:", error.message);
-    return;
-  }
-  
-  document.getElementById("myPhoto").src = data.signedUrl;
-}
-
 const loginBtn = document.getElementById("loginBtn");
-
 loginBtn.addEventListener("click", async function () {
 
-  const email = document.getElementById("loginEmail").value;
-  const password = document.getElementById("loginPassword").value;
-  const errorMessage = document.getElementById("loginError");
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const errorMessage = document.getElementById("loginError");
+    errorMessage.textContent = "";
+    const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
 
-  errorMessage.textContent = "";
+    if (error) {
+         errorMessage.textContent =
+            "Wrong email or password. Try again ❤️";
 
-  const { data, error } =
-    await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
-
- 
-  if (error) {
-    errorMessage.textContent =
-      "Wrong email or password. Try again ❤️";
-    return;
-  }
-
- 
-  document.getElementById("loginScreen").style.display = "none";
-
-  
-  await loadPhoto();
+        return;
+    }
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("passwordScreen").style.display = "flex";
+    await loadPhotos();
+    await loadPrivateMedia();
 
 });
+async function loadPhotos() {
+
+    const photos = document.querySelectorAll("[data-photo]");
+
+    for (const photo of photos) {
+
+        const fileName = photo.getAttribute("data-photo");
+
+        const { data, error } = await supabaseClient.storage
+            .from("birthday-private")
+            .createSignedUrl(fileName, 3600);
+
+        if (error) {
+
+            console.error("Photo loading failed:", fileName, error.message);
+
+            continue;
+        }
+
+        photo.src = data.signedUrl;
+
+    }
+
+}
+
+async function loadPrivateMedia() {
+    const musicSource = document.querySelector("#bgMusic source");
+
+    if (musicSource) {
+
+        const musicFile = musicSource.getAttribute("data-audio");
+
+        const { data, error } = await supabaseClient.storage
+            .from("birthday-private")
+            .createSignedUrl(musicFile, 3600);
+
+        if (!error) {
+
+            musicSource.src = data.signedUrl;
+
+            document.getElementById("bgMusic").load();
+
+        } else {
+
+            console.error("Music loading failed:", error.message);
+
+        }
+
+    }
+
+
+    const videoSource = document.querySelector("#birthdayVideo source");
+
+    if (videoSource) {
+
+        const videoFile = videoSource.getAttribute("data-video");
+
+        const { data, error } = await supabaseClient.storage
+            .from("birthday-private")
+            .createSignedUrl(videoFile, 3600);
+
+        if (!error) {
+
+            videoSource.src = data.signedUrl;
+
+            document.getElementById("birthdayVideo").load();
+
+        } else {
+
+            console.error("Video loading failed:", error.message);
+
+        }
+
+    }
+
+}
 
 
 const startBtn = document.getElementById("startBtn");
@@ -308,6 +365,7 @@ function unlockWebsite() {
   if (secretPassword.value === mySecretPassword) {
     passwordScreen.style.display = "none";
     passwordError.style.display = "none";
+    document.getElementById("hero").style.display = "flex";
   } else {
     passwordError.style.display = "block";
     secretPassword.value = "";
