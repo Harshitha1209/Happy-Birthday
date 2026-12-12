@@ -16,7 +16,7 @@ async function loadPhoto() {
     console.error("Photo loading failed:", error.message);
     return;
   }
-
+  
   document.getElementById("myPhoto").src = data.signedUrl;
 }
 
